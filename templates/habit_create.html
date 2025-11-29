@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}Create Habit{% endblock %}
+{% block main %}
+  <h1 class="page-title">Create Habit</h1>
+  <div class="main-dashboard-card">
+    <form action="/habit/create" method="post">
+      <input class="form-control" name="title" placeholder="Title" required autofocus>
+      <textarea class="form-control" name="description" placeholder="Description (optional)"></textarea>
+      <select class="form-select" name="frequency">
+        <option value="daily" selected>Daily</option>
+        <option value="weekly">Weekly</option>
+      </select>
+      <button class="btn btn-custom" type="submit">Create</button>
+    </form>
+  </div>
+{% endblock %}

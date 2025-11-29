@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Edit Habit{% endblock %}
+{% block main %}
+  <h1 class="page-title">Edit Habit</h1>
+  <div class="main-dashboard-card">
+    <form action="/habit/{{ habit.id }}/edit" method="post">
+      <input class="form-control" name="title" value="{{ habit.title }}" required>
+      <textarea class="form-control" name="description">{{ habit.description }}</textarea>
+      <select class="form-select" name="frequency">
+        <option value="daily" {% if habit.frequency=='daily' %}selected{% endif %}>Daily</option>
+        <option value="weekly" {% if habit.frequency=='weekly' %}selected{% endif %}>Weekly</option>
+      </select>
+      <button class="btn btn-custom" type="submit">Save</button>
+      <a href="/" class="btn btn-outline" style="margin-left:8px;">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Habit Tracker — {% block title %}{% endblock %}</title>
+
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav">
+
+        <!-- Brand -->
+        <a class="brand" href="/">Habit Tracker</a>
+
+        <!-- Desktop menu -->
+        <ul class="nav-links" id="nav-menu">
+            {% if session.get('user_id') %}
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/habit/create" class="nav-link">New Habit</a></li>
+                <li><a href="/history" class="nav-link">History</a></li>
+                <li><a href="/logout" class="nav-link">Logout</a></li>
+            {% else %}
+                <li><a href="/login" class="nav-link">Login</a></li>
+                <li><a href="/register" class="nav-link">Register</a></li>
+            {% endif %}
+        </ul>
+
+        <!-- Mobile hamburger -->
+        <button id="nav-toggle" class="hamburger" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</header>
+
+<main class="container" style="padding:32px 0;">
+    {% block main %}{% endblock %}
+</main>
+
+<script src="/static/main.js"></script>
+<script src="/static/mobile.js"></script>
+</body>
+</html>

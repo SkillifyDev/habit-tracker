@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}History{% endblock %}
+{% block main %}
+  <h1 class="page-title">History</h1>
+  <div class="main-dashboard-card">
+    {% if not rows %}
+      <div style="padding:22px;">
+        <p class="small-muted">No history data yet. Mark habits as done to record activity here.</p>
+        <a href="/" class="btn btn-custom">Back to Dashboard</a>
+      </div>
+    {% else %}
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Date</th><th>Habit</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r.date }}</td>
+              <td>{{ r.title }}</td>
+              <td>{% if r.done==1 %}✔ Completed{% else %}✘ Not completed{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}

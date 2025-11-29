@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}Log In{% endblock %}
+{% block main %}
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="small-muted">Log in to manage your habits</p>
+      <form action="/login" method="post" style="margin-top:18px">
+        <input class="form-control" name="username" placeholder="Username" required autofocus>
+        <input class="form-control" name="password" placeholder="Password" type="password" required>
+        <button class="btn btn-custom" type="submit" style="width:100%; margin-top:8px;">Log In</button>
+      </form>
+      <div style="margin-top:12px; text-align:center">
+        <small class="small-muted">Don't have an account? <a href="/register">Register</a></small>
+      </div>
+    </div>
+  </div>
+{% endblock %}
